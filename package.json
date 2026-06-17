@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "wrangler": "^4.100.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev --cwd bin/Release/net10.0/browser-wasm/AppBundle"
+  }
+}

@@ -1,0 +1,20 @@
+{
+    "compatibility_date": "2026-06-13",
+    "name": "workersdotnet",
+    "main": "main.mjs",
+    "compatibility_flags": ["nodejs_compat"],
+    "kv_namespaces": [
+        { "binding": "KV", "id": "local_demo" }
+    ],
+
+    // these are important to be able to use _framework properly
+    "find_additional_modules": true,
+    "base_dir": ".",
+    "rules": [
+        { "type": "ESModule", "globs": ["_framework/*.js"] },
+        { "type": "CompiledWasm", "globs": ["_framework/dotnet.native.wasm"], "fallthrough": true },
+        { "type": "Data", "globs": ["_framework/*.wasm"], "fallthrough": true },
+        { "type": "Data", "globs": ["_framework/*.dat"], "fallthrough": true },
+        { "type": "Text", "globs": ["_framework/*.symbols"], "fallthrough": true }
+    ]
+}

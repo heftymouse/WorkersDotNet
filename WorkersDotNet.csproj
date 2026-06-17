@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+
+    <RunAOTCompilation>true</RunAOTCompilation>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <Target Name="CopyExtraFiles" AfterTargets="WasmGenerateAppBundle">
+    <Copy
+      SourceFiles="wrangler.jsonc;main.mjs"
+      DestinationFolder="$(OutputPath)AppBundle"
+    />
+    <Copy
+      SourceFiles="runtime_patched/dotnet.js;runtime_patched/dotnet.native.js"
+      DestinationFolder="$(OutputPath)AppBundle/_framework"
+    />
+  </Target>
+
+  <ItemGroup>
+    <Compile Remove="browser/**/*.cs" />
+  </ItemGroup>
+</Project>
